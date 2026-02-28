@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h1>hello</h1>
+    <input type="text" value="ta" />
+    <script>
+      // let arr1=[,,,]
+      //  console.log(arr1.length);
+
+      // let arr2=[9,104,76,28,90,204,67]
+      // let arr3=["jackfruit","banana","guava","apple"]
+      // // console.log(arr2.sort((a,b)=>(a-b)));
+      // console.log(arr3.sort());
+      // console.log(arr2.slice(2,5));
+      // console.log(arr2.splice(2));
+      // console.log([]==[]);
+
+      let input = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+      let even = 0;
+      let odd = 0;
+      let ev = input.filter((e) => {
+        return e % 2 == 0;
+      });
+      let ev2 = input.filter((e) => {
+        return e % 2 == 1;
+      });
+      console.log(ev);
+      console.log(ev2);
+
+      ev.forEach((e) => {
+        even += e;
+      });
+      ev2.forEach((e) => {
+        odd += e;
+      });
+      console.log(even);
+      console.log(odd);
+      console.log();
+    </script>
+  </body>
+</html>

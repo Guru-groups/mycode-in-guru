@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Filter Menu</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+    }
+
+    /* Filter container */
+    .fil {
+      position: relative;
+      display: inline-block;
+    }
+
+    .fil h3 {
+      background-color: orange;
+      padding: 10px 20px;
+      cursor: pointer;
+      display: inline-block;
+    }
+
+    /* Initially hide buttons and subcategories */
+    .filbuttons,
+    .productssubcategory,
+    .categorysubcategory {
+      display: none;
+    }
+
+    /* Show filter options on hover */
+    .fil:hover .filbuttons {
+      display: block;
+      background-color: #ffe0b2;
+      padding: 10px;
+      position: absolute;
+      z-index: 1;
+    }
+
+    .option {
+      background-color: orange;
+      display: inline-block;
+      padding: 5px 15px;
+      margin: 5px;
+      cursor: pointer;
+    }
+
+    .dropdown-wrapper {
+      position: relative;
+      display: inline-block;
+    }
+
+    .subcat {
+      background-color: aqua;
+      width: 200px;
+      font-size: 18px;
+      padding: 10px;
+      display: none;
+      position: absolute;
+      top: 40px;
+      left: 0;
+      z-index: 2;
+    }
+
+    .dropdown-wrapper:hover .subcat {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Filter Menu -->
+  <div class="fil">
+    <h3>Filter</h3>
+    <div class="filbuttons">
+      <!-- Products Dropdown -->
+      <div class="dropdown-wrapper">
+        <div class="option">Products</div>
+        <div class="subcat productssubcategory">
+          <a href="#">Water Bottle</a><br>
+          <a href="#">Shirt</a><br>
+          <a href="#">Potato</a>
+        </div>
+      </div>
+
+      <!-- Category Dropdown -->
+      <div class="dropdown-wrapper">
+        <div class="option">Category</div>
+        <div class="subcat categorysubcategory">
+          <a href="#">Steel</a><br>
+          <a href="#">Dress</a><br>
+          <a href="#">Vegetable</a>
+        </div>
+      </div>
+    </div>
+  </div>
+<script>
+    let subcat=document.querySelectorAll(`.subcat`);
+subcat.forEach(sc=>{
+    sc.addEventListener(`click`,function(event){
+        console.log(event.target.innerText);
+    })
+})
+</script>
+</body>
+</html>

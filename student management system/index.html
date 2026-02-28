@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Management System</title>
+    <style>
+      body {
+        font-family: "Courier New", Courier, monospace;
+      }
+      .dropdown {
+        position: relative;
+        display: inline-block;
+      }
+      .dropdown-btn {
+        padding: 8px 16px;
+        cursor: pointer;
+        background-color: #007bff;
+        color: white;
+        border: none;
+        border-radius: 5px;
+      }
+      .dropdown-content {
+        display: none;
+        position: absolute;
+        background-color: white;
+        min-width: 180px;
+        box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+        z-index: 1;
+        border-radius: 5px;
+        overflow: hidden;
+      }
+      .dropdown-content div {
+        padding: 10px 15px;
+        cursor: pointer;
+      }
+      .dropdown-content div:hover {
+        background-color: #f1f1f1;
+      }
+      .dropdown:hover .dropdown-content {
+        display: block;
+      }
+      .butcontainer {
+        display: flex;
+        justify-content: space-around;
+        margin-top: 20px;
+      }
+      .namcont {
+        display: flex;
+        align-items: center;
+        justify-content: space-around;
+        width: 1000px;
+        background: pink;
+        margin-top: 10px;
+      }
+      #myform {
+        margin-top: 50px;
+      }
+      #studemtdetailsheader {
+        display: none;
+      }
+      .none {
+        display: none;
+      }
+      #tablestudent {
+        margin-top: 100px;
+      }
+    </style>
+  </head>
+  <body>
+    <center><h2>Student Management System</h2></center>
+
+    <div class="butcontainer">
+      <button onclick="studentdetails()">Add a Student</button>
+      <button onclick="disallstu()">Display All Students</button>
+      <select name="dropdowncont" id="ddc">
+        <option value="all">All Students</option>
+        <option value="above90">Above 90</option>
+        <option value="below35">Less than 35</option>
+      </select>
+      <div class="dropdown">
+        <button class="dropdown-btn">Sort By</button>
+        <div class="dropdown-content">
+          <div onclick="sortData('marks-asc')">Marks Ascending</div>
+          <div onclick="sortData('marks-desc')">Marks Descending</div>
+          <div onclick="sortData('name-asc')">Name A-Z</div>
+          <div onclick="sortData('name-desc')">Name Z-A</div>
+        </div>
+      </div>
+    </div>
+
+    <center>
+      <div class="formcontainer"></div>
+      <div id="tablestudent">
+        <h3 id="studemtdetailsheader" class="none">Student Details</h3>
+      </div>
+    </center>
+
+    <script>
+      let informationcontarray =
+        JSON.parse(localStorage.getItem("studentDetails")) || [];
+      let formcontainer = document.querySelector(".formcontainer");
+      let tablestudent = document.getElementById("tablestudent");
+      let studemtdetailsheader = document.getElementById(
+        "studemtdetailsheader"
+      );
+
+      function studentdetails() {
+        tablestudent.classList.add("none");
+        formcontainer.classList.remove("none");
+
+        formcontainer.innerHTML = `
+          <form id="myform">
+            <label for="name">Student Name:</label>
+            <input id="name" name="name" type="text" required><br><br>
+
+            <label for="age">Age:</label>
+            <input  id="age" name="age" type="number" required><br><br>
+
+            <label for="marks">Marks:</label>
+            <input  id="marks" name="marks" type="number" required><br><br>
+
+            <label for="department">Department:</label>
+            <input   id="department" name="department" type="text" required><br><br>
+
+            <button type="submit">Add</button>
+          </form>
+        `;
+
+        const form = document.getElementById("myform");
+        form.addEventListener("submit", function (event) {
+          event.preventDefault();
+          let m = document.getElementById("marks");
+          if (m.value < 0 || m.value > 100) {
+            alert("Enter valid marks");
+            return;
+          }
+          const formData = new FormData(form);
+          const data = Object.fromEntries(formData.entries());
+          console.log(data);
+          informationcontarray.push(data);
+          localStorage.setItem(
+            "studentDetails",
+            JSON.stringify(informationcontarray)
+          );
+          alert("Student added!");
+          form.reset();
+        });
+      }
+
+      function disallstu(data = informationcontarray) {
+        formcontainer.classList.add("none");
+        tablestudent.classList.remove("none");
+
+        tablestudent.innerHTML = `<h3 id="studemtdetailsheader" class="show">Student Details</h3>`;
+        data.forEach((on) => {
+          let newdiv = document.createElement("div");
+          newdiv.className = "namcont";
+          newdiv.innerHTML = `
+            <h2>Name: ${on.name}</h2>
+            <h2>Age: ${on.age}</h2>
+            <h2>Marks: ${on.marks}</h2>
+            <h2>Department: ${on.department}</h2>
+          `;
+          tablestudent.appendChild(newdiv);
+        });
+      }
+
+      document.getElementById("ddc").addEventListener("change", function () {
+        const selected = this.value;
+        if (selected === "above90") {
+          let filtered = informationcontarray.filter(
+            (m) => Number(m.marks) > 90
+          );
+          disallstu(filtered);
+        } else if (selected === "below35") {
+          let filtered = informationcontarray.filter(
+            (m) => Number(m.marks) < 35
+          );
+          disallstu(filtered);
+        } else {
+          disallstu();
+        }
+      });
+
+      function sortData(type) {
+        let sorted = [...informationcontarray];
+        if (type === "marks-asc") {
+          sorted.sort((a, b) => a.marks - b.marks);
+        } else if (type === "marks-desc") {
+          sorted.sort((a, b) => b.marks - a.marks);
+        } else if (type === "name-asc") {
+          sorted.sort((a, b) => a.name.localeCompare(b.name));
+        } else if (type === "name-desc") {
+          sorted.sort((a, b) => b.name.localeCompare(a.name));
+        }
+        disallstu(sorted);
+      }
+
+      // Auto-show all students on load
+      // document.addEventListener("DOMContentLoaded", function () {
+      //   disallstu();
+      // });
+    </script>
+  </body>
+</html>

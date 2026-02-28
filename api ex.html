@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      table {
+        width: 80%;
+        margin: 20px auto;
+        border-collapse: collapse;
+        font-family: Arial, sans-serif;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      }
+
+      th,
+      td {
+        padding: 12px 15px;
+        border: 1px solid #ddd;
+        text-align: left;
+      }
+
+      thead {
+        background-color: #f4f4f4;
+        color: #333;
+      }
+
+      tbody tr:nth-child(even) {
+        background-color: #f9f9f9;
+      }
+
+      tbody tr:hover {
+        background-color: #f1f1f1;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="dummydiv"></div>
+    <script>
+      async function hello() {}
+      hello();
+
+      async function tablefun() {
+           let dummydiv = document.querySelector(`.dummydiv`);
+        let res = await fetch("https://jsonplaceholder.typicode.com/users");
+        let data = await res.json();
+        console.log(data);
+        data.forEach((d) => {
+       
+          let newdiv = document.createElement("div");
+          newdiv.innerHTML = `
+   <table>
+            <thead>
+                <tr>
+                    <td>Name</td>
+                    <td>username</td>
+                    <td>Email</td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>${d.name}</td>
+                    <td>${d.username}</td>
+                    <td>${d.email}</td>
+                </tr>
+            </tbody>
+        </table>`;
+         dummydiv.appendChild(newdiv)
+        });
+       
+      }
+      tablefun()
+    </script>
+  </body>
+</html>

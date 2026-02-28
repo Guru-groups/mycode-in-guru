@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>to do notes</title>
+    <style>
+      body {
+        font-family: "Courier New", Courier, monospace;
+        text-transform: capitalize;
+      }
+      .dummytwoinsidediv {
+        display: flex;
+        background-color: rgb(255, 230, 120);
+        margin: 20px 80px;
+        justify-content: space-between;
+        padding: 10px 0px;
+        width: 1000px;
+        align-items: center;
+      }
+      .buttonscontainer {
+        display: flex;
+        gap: 50px;
+      }
+      .buttonscontainer div {
+        background-color: orange;
+        padding: 5px 15px;
+        margin: 5px 15px;
+      }
+      .fil {
+        position: relative;
+        display: inline-block;
+      }
+
+      .fil h3 {
+        background-color: orange;
+        padding: 10px 20px;
+        cursor: pointer;
+        display: inline-block;
+      }
+
+      /* Initially hide buttons and subcategories */
+      .filbuttons,
+      .productssubcategory,
+      .categorysubcategory {
+        display: none;
+      }
+
+      /* Show filter options on hover */
+      .fil:hover .filbuttons {
+        display: block;
+        background-color: #ffe0b2;
+        padding: 10px;
+        position: absolute;
+        z-index: 1;
+      }
+
+      .option {
+        background-color: orange;
+        display: inline-block;
+        padding: 5px 15px;
+        margin: 5px;
+        cursor: pointer;
+      }
+
+      .dropdown-wrapper {
+        position: relative;
+        display: inline-block;
+      }
+
+      .subcat {
+        background-color: aqua;
+        width: 200px;
+        font-size: 18px;
+        padding: 10px;
+        display: none;
+        position: absolute;
+        top: 40px;
+        left: 0;
+        z-index: 2;
+      }
+
+      .dropdown-wrapper:hover .subcat {
+        display: block;
+      }
+    </style>
+  </head>
+  <div class="buttonscontainer">
+    <button onclick="addtaskbutton()">add task</button>
+    <button onclick="displayallcontent()">display all details</button>
+
+    <!-- Filter Menu -->
+    <div class="fil">
+      <h3>Filter</h3>
+      <div class="filbuttons">
+        <!-- Products Dropdown -->
+        <div class="dropdown-wrapper">
+          <div class="option">Products</div>
+          <div class="subcat productssubcategory">
+            <a href="#">Water Bottle</a><br />
+            <a href="#">Shirt</a><br />
+            <a href="#">Potato</a>
+          </div>
+        </div>
+
+        <!-- Category Dropdown -->
+        <div class="dropdown-wrapper">
+          <div class="option">Category</div>
+          <div class="subcat categorysubcategory">
+            <a href="#">Steel</a><br />
+            <a href="#">Dress</a><br />
+            <a href="#">Vegetables</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <input id="searchoption" placeholder="search" type="text" />
+  </div>
+  <body>
+    <center>
+      <div class="dummyonediv"></div>
+    </center>
+  <script>
+  let dummyonediv = document.querySelector(`.dummyonediv`);
+
+  function addtaskbutton(existingData = null, index = null) {
+    dummyonediv.innerHTML = `
+      <center>
+        <form id="myform">
+          <label for="Product">Product name</label>
+          <input type="text" name="Product" id="Product" value="${existingData ? existingData.Product : ''}" required> <br><br>
+          <label>Product Price</label>
+          <input type="number" id="price" name="price" value="${existingData ? existingData.price : ''}"><br><br>
+          <label>Category</label>
+          <input type="text" id="category" name="category" value="${existingData ? existingData.category : ''}"><br><br>
+          <button type="submit">${existingData ? 'Update' : 'Add'}</button>
+        </form>
+      </center>
+    `;
+
+    let form = document.getElementById(`myform`);
+    form.addEventListener(`submit`, function (event) {
+      event.preventDefault();
+      let formdata = new FormData(form);
+      let data = Object.fromEntries(formdata.entries());
+      let pd = JSON.parse(localStorage.getItem("productdetails")) || [];
+
+      if (index !== null) {
+        // Updating existing data
+        pd[index] = data;
+      } else {
+        // Adding new data
+        pd.push(data);
+      }
+
+      localStorage.setItem("productdetails", JSON.stringify(pd));
+      displayallcontent();
+    });
+  }
+
+  function displayallcontent(data) {
+    let pd = data || JSON.parse(localStorage.getItem("productdetails")) || [];
+    dummyonediv.innerHTML = ``;
+
+    pd.forEach((p, index) => {
+      let newdiv = document.createElement("div");
+      newdiv.innerHTML = `
+        <div class="dummytwoinsidediv">
+          <h3>Product Name: ${p.Product}</h3>
+          <h3>Price: ${p.price}</h3>
+          <h3>Category: ${p.category}</h3>
+          <button onclick="editbut(${index})">Edit</button>
+          <button onclick="deletebut(${index})">Delete</button>
+        </div>
+      `;
+      dummyonediv.appendChild(newdiv);
+    });
+  }
+
+  function deletebut(index) {
+    let pd = JSON.parse(localStorage.getItem("productdetails")) || [];
+    pd.splice(index, 1); // Remove item
+    localStorage.setItem("productdetails", JSON.stringify(pd));
+    displayallcontent();
+  }
+
+  function editbut(index) {
+    let pd = JSON.parse(localStorage.getItem("productdetails")) || [];
+    let current = pd[index];
+    addtaskbutton(current, index); // Load form with data for editing
+  }
+
+  // Filter subcategories                                                   
+  let subcat = document.querySelectorAll(`.subcat`);
+  subcat.forEach((sc) => {
+    sc.addEventListener(`click`, function (event) {
+      event.preventDefault();
+      let pd = JSON.parse(localStorage.getItem("productdetails")) || [];
+      let filvalue = event.target.innerText.toLowerCase();
+      let filtered = pd.filter(
+        (p) =>
+          p.Product.toLowerCase() === filvalue ||
+          p.category.toLowerCase() === filvalue
+      );
+      displayallcontent(filtered);
+    });
+  });
+
+  // Live search
+  let searchoption = document.getElementById(`searchoption`);
+  searchoption.addEventListener(`input`, () => {
+    let pd = JSON.parse(localStorage.getItem("productdetails")) || [];
+    let keywordscontainer = searchoption.value.toLowerCase();
+    let checkkey = pd.filter((p) => {
+      return (
+        p.Product.toLowerCase().includes(keywordscontainer) ||
+        p.category.toLowerCase().includes(keywordscontainer)
+      );
+    });
+    if (checkkey.length > 0) {
+      displayallcontent(checkkey);
+    } else {
+      dummyonediv.innerHTML = `<p>No results found</p>`;
+    }
+  });
+ 
+  displayallcontent();
+</script>
+
+  </body>
+</html>

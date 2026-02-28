@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Todo List</title>
+</head>
+<body>
+  <div>
+    <button onclick="addtask()">Add a Task</button>
+    <div class="form-container"></div>
+    <div class="task-list"></div>
+  </div>
+
+  <script>
+    let tasks = [];
+
+    function addtask() {
+      const formContainer = document.querySelector(".form-container");
+
+      // Prevent duplicate form
+      if (formContainer.innerHTML.trim() !== "") return;
+
+      formContainer.innerHTML = `
+        <center>
+          <form id="myform">
+            <label for="task">Task name</label>
+            <input type="text" name="task" id="task" required><br><br>
+            <button type="submit">Add</button>
+          </form>
+        </center>
+      `;
+    }
+
+    document.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      const form = document.getElementById("myform");
+      const formData = new FormData(form);
+      const data = Object.fromEntries(formData.entries());
+
+      tasks.push(data);
+
+      renderTask(data);
+      form.reset(); // clear input
+    });
+
+    function renderTask(taskData) {
+      const taskList = document.querySelector(".task-list");
+
+      const taskDiv = document.createElement("div");
+      taskDiv.style.display = "flex";
+      taskDiv.style.backgroundColor = "skyblue";
+      taskDiv.style.width = "400px";
+      taskDiv.style.margin = "5px 0";
+      taskDiv.innerHTML = `
+        <input type="checkbox" style="margin-right: 10px;">
+        <h2 style="flex: 1; margin: 0;">${taskData.task}</h2>
+        <button class="delete-btn">Delete</button>
+      `;
+
+      // Delete event
+      taskDiv.querySelector(".delete-btn").addEventListener("click", () => {
+        taskDiv.remove();
+        tasks = tasks.filter(t => t !== taskData); // remove from array too
+      });
+
+      taskList.appendChild(taskDiv);
+    }
+  </script>
+</body>
+</html>

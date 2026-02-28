@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+const students = [
+  { name: "John", marks: 89, age: 19 },
+  { name: "Priya", marks: 95, age: 20 },
+  { name: "Karthik", marks: 95, age: 18 },
+  { name: "Sneha", marks: 75, age: 21 }
+];
+
+// Sort by marks descending; if equal, by younger age
+students.sort((a, b) => {
+  if (b.marks === a.marks) {
+    return a.age - b.age;
+  }
+  return b.marks - a.marks;
+});
+
+// Print rank list
+students.forEach((student, index) => {
+  console.log(
+    `Rank ${index + 1}: Name - ${student.name} | Marks - ${student.marks} | Age - ${student.age}`
+  );
+});
+
+// Rank 1: Name - Karthik | Marks - 95 | Age - 18
+// Rank 2: Name - Priya   | Marks - 95 | Age - 20
+// Rank 3: Name - John    | Marks - 89 | Age - 19
+// Rank 4: Name - Sneha   | Marks - 75 | Age - 21
+
+    </script>
+</body>
+</html>

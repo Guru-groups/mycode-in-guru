@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>library book manauthorment</title>
+    <style>
+      body {
+        font-family: "Courier New", Courier, monospace;
+        text-transform: capitalize;
+      }
+      .informationContainer {
+        margin-top: 15px;
+        display: flex;
+        align-items: center;
+        width: 1000px;
+        background-color: rgb(243, 240, 90);
+        justify-content: space-between;
+        padding: 10px 20px;
+      }
+      #myform{
+        margin-top: 100px;
+      }
+    </style>
+  </head>
+  <body>
+    <center>
+      <h2>library book manauthorment</h2>
+    </center>
+    <h3>Note:double click to remove</h3>
+    <div>
+        <button onclick="addstudents()">add students</button>
+      <button onclick="allBooks()">Display All books</button>
+      <button onclick="readBooks()">readed books</button>
+      <button onclick="unreadBooks()">unreaded books</button>
+      <input id="searchinputubox" type="search">
+    </div>
+    <div class="dummmyapprenclass"></div>
+    
+    <script>
+let books=JSON.parse(localStorage.getItem("books"))||[];
+console.log(books);
+
+    function addstudents(){
+        dummmyapprenclass.innerHTML=``;
+let newdiv=document.createElement("div");
+newdiv.innerHTML=`
+<center>
+      <form id="myform">
+            <label for="name">book Name:</label>
+            <input id="name" name="title" type="text" required><br><br>
+
+            <label for="author">author</label>
+            <input id="author" name="author" type="text" required><br><br>
+
+            <label for="year">year of published:</label>
+            <input id="year" name="yearPublished" type="number" required><br><br>
+
+            <label for="read">readstatus:</label>
+            <input id="read" name="readStatus" type="text" required><br><br>
+
+            <button type="submit">Add</button>
+          </form> 
+          </center>
+`
+dummmyapprenclass.appendChild(newdiv)
+
+let form=document.getElementById(`myform`)
+form.addEventListener(`submit`,function(event){
+    event.preventDefault();
+    console.log(event.target);
+    let formData=new FormData(form)
+    let data=Object.fromEntries(formData.entries())
+    books.push(data)
+localStorage.setItem("books",JSON.stringify(books))
+
+  form.reset();
+  elaborte();
+})   
+
+}
+    
+    let dummmyapprenclass = document.querySelector(`.dummmyapprenclass`);
+   
+      function allBooks() {
+        elaborte();
+      }
+      function elaborte(bookscontainer = books) {
+        dummmyapprenclass.innerHTML = ``;
+        bookscontainer.forEach((bk) => {
+          let newdiv = document.createElement("div");
+          newdiv.innerHTML = `
+    <center>
+    <div class="informationContainer">
+        <h3>title:${bk.title}</h3>
+        <h3>author:${bk.author}</h3>
+        <h3>yearPublished:${bk.yearPublished}</h3>
+        <h3>readStatus:${bk.readStatus}</h3>
+    </div>
+    </center>
+`;
+          dummmyapprenclass.appendChild(newdiv);
+        });
+      }
+      function readBooks() {
+        let readedbooksfilter = books.filter((bk) => {
+          console.log(bk);
+          return bk.readStatus == "Read";
+        });
+        console.log(readedbooksfilter);
+        elaborte(readedbooksfilter);
+      }
+      function unreadBooks() {
+        let unreadedbooksfilter = books.filter((bk) => {
+          console.log(bk);
+          return bk.readStatus == "Not Read";
+        });
+        console.log(unreadedbooksfilter);
+        elaborte(unreadedbooksfilter);
+      }
+ document.addEventListener("dblclick", function (event) {
+  if (event.target.closest(".informationContainer")) {
+    event.target.closest(".informationContainer").remove();
+ 
+  }
+});
+
+let searchbox = document.getElementById("searchinputubox");
+
+searchbox.addEventListener("input", function () {
+  let searchText = searchbox.value.toLowerCase(); 
+  console.log(searchText);
+  let matchedBooks = books.filter((bk) => 
+  bk.title.toLowerCase().includes(searchText)||bk.author.toLowerCase().includes(searchText)
+  );
+  dummmyapprenclass.innerHTML = "";
+  if (matchedBooks.length > 0) {
+    elaborte(matchedBooks); // display only matched books
+  } else {
+    dummmyapprenclass.innerHTML = "<p>No books found</p>";
+  }
+});
+    </script>
+  </body>
+</html>
